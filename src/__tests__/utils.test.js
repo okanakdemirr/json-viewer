@@ -80,6 +80,12 @@ describe('getThumbnailUrl', () => {
     });
     it('rewrites picsum path dimensions', () => {
         expect(getThumbnailUrl('https://picsum.photos/800/600')).toBe('https://picsum.photos/150/100');
+        expect(getThumbnailUrl('https://picsum.photos/id/1011/600/400.jpg')).toBe(
+            'https://picsum.photos/id/1011/150/100.jpg'
+        );
+        expect(getThumbnailUrl('https://picsum.photos/seed/abc/640?grayscale')).toBe(
+            'https://picsum.photos/seed/abc/150/100?grayscale'
+        );
     });
     it('returns original for unknown hosts', () => {
         const url = 'https://example.com/foo.jpg';

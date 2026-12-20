@@ -173,7 +173,12 @@ export function createImagePreviewNode(imageItems, ctx) {
         img.alt = 'Preview';
         img.referrerPolicy = 'no-referrer';
         img.loading = 'lazy';
-        img.addEventListener('error', () => img.classList.add('hidden'));
+        // A thumbnail that fails to load hides itself; show the URL text again so the value isn't blank.
+        img.addEventListener('error', () => {
+            img.classList.add('hidden');
+            const urlSpan = container.parentNode?.querySelector(':scope > .json-url');
+            if (urlSpan) urlSpan.style.display = '';
+        });
         container.appendChild(img);
     });
     fragment.appendChild(container);

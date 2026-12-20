@@ -54,7 +54,9 @@ export function getThumbnailUrl(url) {
             return u.toString();
         }
         if (u.hostname.includes('picsum.photos')) {
-            return url.replace(/\/\d+(\/\d+)?/, '/150/100');
+            // Size is the last one or two path segments: /600, /600/400, /id/10/600/400.jpg
+            u.pathname = u.pathname.replace(/\/\d+(?:\/\d+)?(\.\w+)?$/, '/150/100$1');
+            return u.toString();
         }
         if (u.hostname.includes('placehold.co') || u.hostname.includes('via.placeholder.com')) {
             return url.replace(/\/\d+x?\d*/, '/150x100');

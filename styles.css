@@ -429,6 +429,7 @@ body::before {
 
 .json-line {
     display: flex;
+    flex-wrap: wrap;
     align-items: flex-start;
     padding: 1px 0;
     margin: 0;
@@ -525,6 +526,7 @@ body::before {
 }
 
 .json-children {
+    flex-basis: 100%;
     margin-left: 16px;
     border-left: 1px dashed var(--border-color);
     padding-left: 10px;
@@ -532,6 +534,11 @@ body::before {
 
 .json-children.collapsed {
     display: none;
+}
+
+/* Closing bracket of an expanded node lines up with its key */
+.json-line > .json-children:not(.collapsed) + .json-bracket {
+    margin-left: 22px;
 }
 
 /* Image Preview Inline */
